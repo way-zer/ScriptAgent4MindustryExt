@@ -1,8 +1,7 @@
-@file:Depends("coreLibrary/extApi/redisApi", "基于redis")
+@file:Depends("coreLibrary/extApi/redisApi", "基于redis", inject = "redis")
 @file:Import("./lib/RemoteEvent.kt", sourceFile = true)
 @file:Implement(RemoteEvent.Impl::class)
 
-import coreLib.extApi.RedisApi
 import coreLib.extApi.RemoteEvent
 import redis.clients.jedis.BinaryJedisPubSub
 import java.io.*
@@ -13,7 +12,7 @@ val group by config.key("_SA_RemoteEvent")
 val classMap = mutableMapOf<String, WeakReference<Class<*>>>()
 
 fun remoteEmit(event: RemoteEvent) = launch(Dispatchers.IO) {
-    RedisApi.use {
+    redis.use {
         publish(group.toByteArray(), ByteArrayOutputStream().use {
             ObjectOutputStream(it).writeObject(event)
             it.toByteArray()
@@ -52,8 +51,8 @@ val pubSub = object : BinaryJedisPubSub() {
 
 onEnable {
     loop(Dispatchers.IO) {
-        RedisApi.awaitInit()
-        RedisApi.use {
+        redis.awaitInit()
+        redis.use {
             //blocking
             subscribe(pubSub, group.toByteArray())
         }

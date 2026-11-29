@@ -82,6 +82,7 @@ object DBApi {
      * 会等[db]初始化后统一注册
      * 如果DB有版本变化,请实现[WithUpgrade]，未实现默认版本号1
      */
+    @Suppress("unused")
     context(script: Script)
     fun registerTable(vararg t: Table) {
         script.registeredTable = script.registeredTable.orEmpty() + t

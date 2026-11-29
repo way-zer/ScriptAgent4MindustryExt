@@ -1,4 +1,4 @@
-@file:Suppress("DuplicatedCode", "MemberVisibilityCanBePrivate", "unused")
+@file:Suppress("MemberVisibilityCanBePrivate", "unused")
 
 package coreLibrary.lib
 

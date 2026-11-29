@@ -10,6 +10,8 @@ import java.rmi.server.UnicastRemoteObject
 val port by config.key(10099, "RPC,监听端口")
 
 val host: String? = System.getenv("RPC_MASTER_HOST")
+
+@Export
 val isMaster = host == null
 
 lateinit var registry: Registry
@@ -26,7 +28,7 @@ onEnable {
     }
 }
 
-
+@Export
 fun <T : Remote> get(inf: Class<T>): Remote {
     if (isMaster) return registry.lookup(inf.name)
     val sp = host!!.split(":")
@@ -36,6 +38,7 @@ fun <T : Remote> get(inf: Class<T>): Remote {
     }
 }
 
+@Export
 fun <T : Remote> register(inf: Class<T>, factory: () -> T) {
     check(inf.isInterface && Remote::class.java.isAssignableFrom(inf)) {
         "T must be a Remote interface"

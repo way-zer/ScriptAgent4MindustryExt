@@ -1,4 +1,3 @@
-@file:Depends("coreLibrary")
 @file:Import("org.jetbrains.exposed:exposed-core:0.59.0", mavenDepends = true)
 @file:Import("org.jetbrains.exposed:exposed-dao:0.59.0", mavenDepends = true)
 @file:Import("org.jetbrains.exposed:exposed-java-time:0.59.0", mavenDepends = true)
