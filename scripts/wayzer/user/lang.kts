@@ -1,15 +1,14 @@
 @file:Depends("coreLibrary/lang", "多语言支持-核心")
-@file:Depends("coreLibrary/extApi/KVStore", "储存语言设置")
+@file:Depends("coreLibrary/extApi/KVStore", "储存语言设置", inject = "kv")
 
 package wayzer.user
 
-import coreLib.extApi.KVStore
 import org.h2.mvstore.type.StringDataType
 
 name = "玩家语言设置"
 
 val settings by autoInit {
-    Services.get<KVStore>().get().open("langSettings", StringDataType.INSTANCE)
+    kv.open("langSettings", StringDataType.INSTANCE)
 }
 
 var PlayerData.lang: String

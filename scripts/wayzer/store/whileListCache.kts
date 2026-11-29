@@ -1,11 +1,11 @@
 @file:Depends("wayzer/user/ext/whiteList")
-@file:Depends("coreLibrary/extApi/KVStore", "储存记录")
+@file:Depends("coreLibrary/extApi/KVStore", "储存记录", inject = "kv")
 @file:Depends("coreLibrary/extApi/rpcService", "RPC通讯实现Cache持久化和ip快速登录")
 
-import coreLib.extApi.KVStore
 import coreLib.extApi.RpcService
 import coreLib.extApi.get
 import coreLib.extApi.register
+import org.h2.mvstore.MVMap
 import org.h2.mvstore.type.StringDataType
 import wayzer.user.ext.AuthCache
 
@@ -36,8 +36,9 @@ class WithCache(private val cache: AuthCache, private val fallback: AuthCache) :
 }
 
 val localCache by autoInit {
-    val map = Services.get<KVStore>().get().open("authCache", StringDataType.INSTANCE)
-    CacheImpl(map) as AuthCache
+    val map = kv.open("authCache", StringDataType.INSTANCE)
+    @Suppress("UNCHECKED_CAST")
+    CacheImpl(map as MVMap<String, String>) as AuthCache
 }
 
 onEnable {
@@ -46,5 +47,5 @@ onEnable {
 
     var store = rpcService.get<AuthCache>()
     if (!rpcService.isMaster) store = WithCache(localCache, store)
-    Services.provide(localCache)
+    Services.provide(store)
 }
