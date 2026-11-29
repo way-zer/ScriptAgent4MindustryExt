@@ -1,6 +1,7 @@
 package cf.wayzer.scriptAgent.util
 
 import cf.wayzer.scriptAgent.*
+import cf.wayzer.scriptAgent.state.ConditionState
 import java.io.File
 
 interface CommonMain {
@@ -34,8 +35,9 @@ interface CommonMain {
         Config.logger.info("QQ交流群: 1033116078")
         if (foundMain) {
             val all = ScriptRegistry.allScripts { true }
+            val fail = all.count { it.lastConditions.all { c -> c.status == ConditionState.Status.Failed } }
             Config.logger.info(
-                "共找到${all.size}脚本,加载成功${all.count { it.scriptState.loaded }},启用成功${all.count { it.scriptState.enabled }},出错${all.count { it.failReason != null }}"
+                "共找到${all.size}脚本,加载成功${all.count { it.scriptState.loaded }},启用成功${all.count { it.scriptState.enabled }},出错${fail}"
             )
         } else
             Config.logger.warning("未找到启动脚本(SAMain=${Config.mainScript}),请下载安装脚本包,以发挥本插件功能")

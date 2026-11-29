@@ -18,11 +18,13 @@ fun fallbackLang(lang: String): String {
     return (fallbackMap[lang] ?: fallbackMap["*"] ?: "@raw")
 }
 
+@Export
 data class NewSentenceEvent(val sentence: Sentence) : Event {
     companion object : Event.Handler()
 }
 
-inner class Sentence(val raw: String) {
+@Export
+class Sentence(val raw: String) {
     val translated = mutableMapOf<String, String>()
     var lastUse: Long = -1
 

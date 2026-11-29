@@ -7,7 +7,6 @@ import cf.wayzer.scriptAgent.define.ScriptSource
 import java.net.URL
 
 object BuiltinScriptRegistry : ScriptRegistry.IRegistry {
-    @OptIn(SAExperimentalApi::class)
     class SourceImpl(meta: MetadataFile) : CASScriptSource(meta) {
         override fun getURL(hash: String): URL = javaClass.getResource("/builtin/CAS/$hash")
             ?: error("No builtin resource: $hash")

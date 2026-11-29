@@ -1,6 +1,7 @@
 package cf.wayzer.scriptAgent.standalone
 
 import cf.wayzer.libraryManager.MutableURLClassLoader
+import cf.wayzer.scriptAgent.Config
 import cf.wayzer.scriptAgent.ScriptRegistry
 import cf.wayzer.scriptAgent.util.CommonMain
 import cf.wayzer.scriptAgent.util.MainEventLoop
@@ -16,6 +17,7 @@ object Main : CommonMain {
             version = javaClass.getResource("/META-INF/ScriptAgent/Version")?.readText() ?: "Unknown Version",
             args = args
         )
+        Config.environments.add("standalone")
         (javaClass.classLoader as MutableURLClassLoader).addURL(File("nativeLibs").toURI().toURL())
 
         bootstrap()

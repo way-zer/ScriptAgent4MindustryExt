@@ -80,7 +80,7 @@ dependencies.constraints {
     api("dev.folia:folia-api:$bukkitVersion")
 }
 dependencies {
-    val libraryVersion = "2.3.7"
+    val libraryVersion = "2.3.7.1"
     api("cf.wayzer:ScriptAgent:${libraryVersion}")
 
     "mindustryCompileOnly"("com.github.TinyLake.MindustryX:core")

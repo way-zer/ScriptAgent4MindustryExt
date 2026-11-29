@@ -1,3 +1,5 @@
+@file:Import("@project/build/classes/kotlin/main", libraryByFile = true, env = "ide")
+
 import cf.wayzer.scriptAgent.state.ConditionState
 import cf.wayzer.scriptAgent.util.CASScriptPacker
 import java.io.File
@@ -18,6 +20,7 @@ onEnable {
     ScriptManager.afterTransaction { main() }
 }
 suspend fun main() {
+    Config.environments.add("precompile")
     ScriptManager.transactionV2 {
         //Load Kcp
         enable("kcp")

@@ -5,6 +5,7 @@ import cf.wayzer.scriptAgent.ScriptRegistry
 import cf.wayzer.scriptAgent.define.SAExperimentalApi
 import cf.wayzer.scriptAgent.define.ScriptSource
 import java.io.File
+import java.net.URI
 import java.net.URL
 
 @SAExperimentalApi
@@ -14,16 +15,16 @@ object CASPackScriptRegistry : ScriptRegistry.IRegistry {
 
     class SourceImpl(var file: File, meta: MetadataFile) : CASScriptSource(meta) {
         override fun getURL(hash: String): URL? =
-            if (!file.exists()) null else URL("jar:${file.toURI()}!/CAS/$hash")
+            if (!file.exists()) null else URI.create("jar:${file.toURI()}!/CAS/$hash").toURL()
     }
 
     override fun scan(): Collection<ScriptSource> {
         files.removeIf { !it.exists() }
         files += Config.rootDir.listFiles().orEmpty().filter { it.name.endsWith(".packed.zip") }
-        if (files.size > 0) println("found packed files: ${files.joinToString { it.name }}")
+        if (files.isNotEmpty()) println("found packed files: ${files.joinToString { it.name }}")
         cache = buildMap {
             for (file in files) {
-                val metas = URL("jar:${file.toURI()}!/META")
+                val metas = URI.create("jar:${file.toURI()}!/META").toURL()
                     .openStream().bufferedReader().use { it.readLines() }
                     .let { MetadataFile.readAll(it.iterator()) }
                 for (meta in metas) {

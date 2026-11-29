@@ -35,6 +35,7 @@ class Main(private val loader: Plugin) : Plugin(), CommonMain {
             rootDir = System.getenv("SARoot")?.let { File(it) } ?: Vars.dataDirectory.child("scripts").file(),
             version = Vars.mods.getMod(loader.javaClass).meta.version,
         )
+        Config.environments.add("mindustry")
         Config.clientCommands = Vars.netServer?.clientCommands ?: CommandHandler("/")
         if (!Vars.headless) Config.serverCommands = CommandHandler("")
 

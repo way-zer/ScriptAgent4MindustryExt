@@ -23,6 +23,7 @@ class Main : JavaPlugin(), CommonMain {
         Config.libraryDir = Config.cacheDir.resolve("libs").toPath()
         Config.logger = logger
 
+        Config.environments.add("bukkit")
         Config.pluginMain = this
         Config.delayEnable = mutableListOf()
 

@@ -1,3 +1,5 @@
+@file:Import("@project/build/classes/kotlin/main", libraryByFile = true, env="ide")
+
 package bootStrap
 
 suspend fun boot() = ScriptManager.transactionV2 {
